@@ -1,0 +1,31 @@
+<section>
+  <h2>Movie Search</h2>
+
+  <app-search-form (search)="onSearch($event)" />
+
+  <label>
+    <input
+      type="checkbox"
+      [ngModel]="onlyFavorites()"
+      (ngModelChange)="setOnlyFavorites($event)"
+      [ngModelOptions]="{ standalone: true }"
+    />
+    Show only favorites (template-driven mini form)
+  </label>
+
+  @if (loading()) {
+    <p>Loading...</p>
+  }
+
+  @if (errorMessage()) {
+    <p>{{ errorMessage() }}</p>
+  }
+
+  <p>Results count (async pipe): {{ resultsCount$ | async }}</p>
+
+  <app-movie-list
+    [movies]="displayedMovies()"
+    [favoriteIds]="favoriteIds()"
+    (favorite)="onFavorite($event)"
+  />
+</section>
